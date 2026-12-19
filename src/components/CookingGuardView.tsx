@@ -223,11 +223,12 @@ const CookingGuardView: React.FC = () => {
                   onClick={() => adjustMinutes(-1)}
                   disabled={targetMinutes <= 1}
                   aria-label={t.home.minusOneMinAria}
-                  className={`min-h-[44px] sm:min-h-[52px] px-3.5 sm:px-6 py-1.5 rounded-xl bg-surface hover:bg-amber-500/15 border-2 border-zinc-300 dark:border-zinc-700 hover:border-amber-500/60 font-extrabold text-content transition-colors whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed ${
-                    isXLarge ? 'text-base sm:text-xl' : 'text-sm sm:text-lg'
+                  title={t.home.minusOneMinAria}
+                  className={`min-w-[64px] sm:min-w-[84px] min-h-[44px] sm:min-h-[52px] px-4 sm:px-6 py-1.5 rounded-xl bg-surface hover:bg-amber-500/15 border-2 border-zinc-300 dark:border-zinc-700 hover:border-amber-500/60 font-extrabold text-amber-600 dark:text-yellow-400 leading-none transition-colors flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed ${
+                    isXLarge ? 'text-3xl sm:text-4xl' : 'text-2xl sm:text-3xl'
                   }`}
                 >
-                  {t.home.minusOneMin}
+                  −
                 </button>
 
                 <div
@@ -245,11 +246,12 @@ const CookingGuardView: React.FC = () => {
                   onClick={() => adjustMinutes(1)}
                   disabled={targetMinutes >= 180}
                   aria-label={t.home.plusOneMinAria}
-                  className={`min-h-[44px] sm:min-h-[52px] px-3.5 sm:px-6 py-1.5 rounded-xl bg-surface hover:bg-amber-500/15 border-2 border-zinc-300 dark:border-zinc-700 hover:border-amber-500/60 font-extrabold text-content transition-colors whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed ${
-                    isXLarge ? 'text-base sm:text-xl' : 'text-sm sm:text-lg'
+                  title={t.home.plusOneMinAria}
+                  className={`min-w-[64px] sm:min-w-[84px] min-h-[44px] sm:min-h-[52px] px-4 sm:px-6 py-1.5 rounded-xl bg-surface hover:bg-amber-500/15 border-2 border-zinc-300 dark:border-zinc-700 hover:border-amber-500/60 font-extrabold text-amber-600 dark:text-yellow-400 leading-none transition-colors flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed ${
+                    isXLarge ? 'text-3xl sm:text-4xl' : 'text-2xl sm:text-3xl'
                   }`}
                 >
-                  {t.home.plusOneMin}
+                  +
                 </button>
               </div>
 
