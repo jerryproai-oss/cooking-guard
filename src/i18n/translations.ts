@@ -270,7 +270,7 @@ export interface TranslationBundle {
 
 export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
   'zh-TW': {
-    defaultAppName: '煮食提醒小幫手',
+    defaultAppName: '小灶神',
     presets: {
       soup: '煮湯 / 熱菜',
       stew: '燉煮 / 滷味',
@@ -311,7 +311,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
       keepScreenTipPrefix: '💡 開始後請',
       keepScreenTipStrong: '勿按電源鍵鎖屏',
       keepScreenTipSuffix: '（螢幕會自動暗屏省電）',
-      runningBadge: (icon, label) => `${icon} ${label}・看火中`,
+      runningBadge: (icon, label) => `${icon} ${label}・煮食倒數中`,
       elapsedLabel: (time) => `已開火 ${time}`,
       remainingLabel: '距離提醒還有',
       pauseVoice: '暫停語音',
@@ -326,13 +326,13 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
     },
     guide: {
       title: '圖文操作說明',
-      subtitle: '專為長輩與家人設計，三步驟輕鬆使用煮食提醒小幫手',
+      subtitle: '專為長輩與家人設計，三步驟輕鬆使用小灶神',
       closeAria: '關閉操作說明',
       closeBtn: '我知道了，開始使用',
       steps: [
         {
           badge: '圖解 1',
-          title: '三步驟快速開始煮食守護',
+          title: '三步驟快速開始煮食提醒',
           summary: '首頁只有三大區塊，大按鈕好按不易誤觸：',
           bullets: [
             '步驟 1：點選料理項目（煮湯/熱菜、燉煮/滷味、燒開水、煎煮/炒菜）。',
@@ -416,7 +416,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
     },
     dimOverlay: {
       ariaWake: '省電暗屏中，點擊螢幕即可喚醒',
-      statusLabel: (taskLabel) => `🔥 ${taskLabel} 看火倒數中`,
+      statusLabel: (taskLabel) => `🔥 ${taskLabel} 小灶神守護倒數中`,
       subtitle: '🌙 螢幕已調暗至約 30% 亮度（持續倒數與偵測移動，勿按電源鍵鎖屏）',
       wakeHint: '輕觸螢幕任意處恢復正常亮度',
     },
@@ -588,7 +588,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
       midwayFallbackText: (greeting, taskLabel, mins) =>
         `${greeting}溫馨提醒，目前${taskLabel}已經煮 ${mins} 分鐘了，記得偶爾看一眼火候喔。`,
       dismissScript: (greeting) => `${greeting}好的，已經幫你解除煮食提醒囉，端鍋子的時候記得小心燙喔！`,
-      previewScript: (greeting) => `${greeting}哈囉！廚房看火交給我幫你一起留意，時間到我會用這個聲音溫柔叫你喔！`,
+      previewScript: (greeting) => `${greeting}哈囉！我是小灶神，廚房用火交給我幫你一起留意，時間到我會用這個聲音溫柔叫你喔！`,
     },
   },
 
@@ -1890,7 +1890,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
 };
 
 const ECHO_PATTERNS: Record<AppLanguage, RegExp> = {
-  'zh-TW': /(?:提醒您|緊急提醒|偵測到手機移動|到達預設時間|確認爐台火源|檢查家中爐火|溫馨提醒|已經拿著手機離開廚房|端鍋時?記得小心燙)/,
+  'zh-TW': /(?:提醒您|緊急提醒|偵測到手機移動|到達預設時間|確認爐台火源|檢查家中爐火|溫馨提醒|已經拿著手機離開廚房|端鍋時?記得小心燙|我是小灶神)/,
   en: /(?:timer is up|urgent alert|walked away from the kitchen|check the stove|gentle reminder|watch the stove with you)/i,
   ja: /(?:お知らせです|緊急のお知らせ|キッチンから離れた|火をすぐ確認|加熱中です|見守りはお任せ)/,
   id: /(?:pengingat|peringatan darurat|menjauh dari dapur|periksa kompor|masih dimasak)/i,
@@ -1906,7 +1906,7 @@ const NEGATION_PATTERNS: Record<AppLanguage, RegExp> = {
 };
 
 const DISMISS_PATTERNS: Record<AppLanguage, RegExp> = {
-  'zh-TW': /(?:已經|我|都|剛|剛剛|剛才|已经|刚)?(?:關火|關瓦斯|瓦斯關|火關|關爐|關好了|關掉了|解除了|煮好了|煮完了|关火|关瓦斯|关好了|关掉了|解除了|煮好了)|解除|(?:關閉|停止|取消|關掉|关闭|关掉)(?:看火|守護|警報|提醒|倒數|計時)/,
+  'zh-TW': /(?:已經|我|都|剛|剛剛|剛才|已经|刚)?(?:關火|關瓦斯|瓦斯關|火關|關爐|關好了|關掉了|解除了|煮好了|煮完了|关火|关瓦斯|关好了|关掉了|解除了|煮好了)|解除|(?:關閉|停止|取消|關掉|关闭|关掉)(?:小灶神|看火|守護|警報|提醒|倒數|計時)/,
   en: /\b(?:stove\s*(?:is\s*)?off|turned?\s*off|turn\s*off|cancel\s*(?:alarm|timer)|stop\s*(?:alarm|timer)|dismiss|i['’]?m\s*done|cooking\s*done)\b/i,
   ja: /火を止め|消した|止めた|切った|解除|キャンセル|ストップ|終わった|できた/,
   id: /\b(?:kompor\s*(?:sudah\s*)?mati|sudah\s*dimatikan|matikan\s*(?:alarm|timer)|hentikan|batalkan|selesai|beres)\b/i,
