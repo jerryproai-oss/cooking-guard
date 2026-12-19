@@ -49,12 +49,17 @@ const RecordingDimOverlay: React.FC<RecordingDimOverlayProps> = ({
     }
   };
 
+  const setDimmedState = (next: boolean) => {
+    isDimmedRef.current = next;
+    setIsDimmed(next);
+  };
+
   useEffect(() => {
     if (manualDimSignal !== prevManualSignalRef.current) {
       prevManualSignalRef.current = manualDimSignal;
       if (isActive && manualDimSignal > 0) {
         clearTimer();
-        setIsDimmed(true);
+        setDimmedState(true);
       }
     }
   }, [manualDimSignal, isActive]);
@@ -63,7 +68,7 @@ const RecordingDimOverlay: React.FC<RecordingDimOverlayProps> = ({
     if (!isActive) {
       clearTimer();
       scheduleDimRef.current = () => {};
-      setIsDimmed(false);
+      setDimmedState(false);
       return;
     }
 
@@ -79,7 +84,7 @@ const RecordingDimOverlay: React.FC<RecordingDimOverlayProps> = ({
     const scheduleDim = () => {
       clearTimer();
       timeoutRef.current = window.setTimeout(() => {
-        setIsDimmed(true);
+        setDimmedState(true);
       }, delaySeconds * 1000);
     };
     scheduleDimRef.current = scheduleDim;
@@ -90,7 +95,7 @@ const RecordingDimOverlay: React.FC<RecordingDimOverlayProps> = ({
     };
 
     const handleKeyWake = () => {
-      setIsDimmed(false);
+      setDimmedState(false);
       scheduleDim();
     };
 
@@ -108,7 +113,7 @@ const RecordingDimOverlay: React.FC<RecordingDimOverlayProps> = ({
   }, [isActive, delaySeconds, autoDimOnDesktop]);
 
   const wakeFromDim = () => {
-    setIsDimmed(false);
+    setDimmedState(false);
     scheduleDimRef.current();
   };
 
@@ -133,9 +138,9 @@ const RecordingDimOverlay: React.FC<RecordingDimOverlayProps> = ({
         }
       }}
       style={{ backgroundColor: '#000000' }}
-      className="fixed inset-0 z-[9999] bg-black flex flex-col items-center justify-center px-6 text-center select-none cursor-pointer"
+      className="fixed inset-0 z-[9999] bg-black flex flex-col items-center justify-center px-6 text-center select-none cursor-pointer animate-fade-in"
     >
-      <div className="max-w-md w-full space-y-5 pointer-events-none opacity-35 brightness-90 animate-fade-in">
+      <div className="max-w-md w-full space-y-5 pointer-events-none opacity-30">
         {variant === 'cooking' ? (
           <div className="flex flex-col items-center gap-4">
             <CookingFlameAnimation size="xl" active urgent={urgent} progressPercent={progressPercent} />
