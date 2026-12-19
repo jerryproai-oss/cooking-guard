@@ -73,12 +73,12 @@ const CookingGuardView: React.FC = () => {
 
   return (
     <div
-      className={`flex flex-col h-full min-h-0 w-full max-w-2xl sm:max-w-3xl mx-auto px-3.5 sm:px-6 pt-[max(0.55rem,env(safe-area-inset-top))] gap-2 sm:gap-2.5 animate-fade-in ${
+      className={`flex flex-col h-full min-h-0 w-full max-w-2xl mx-auto px-3.5 sm:px-6 pt-[max(0.55rem,env(safe-area-inset-top))] gap-2 sm:gap-2.5 animate-fade-in ${
         isDimmed ? 'invisible pointer-events-none' : ''
       }`}
     >
       {/* Always-Visible Pinned Top Header (mobile hides subtitle to save space) */}
-      <header className="shrink-0 flex items-center justify-between gap-2 pb-1.5 sm:pb-2.5 border-b border-zinc-200/80 dark:border-zinc-800/80">
+      <header className="shrink-0 flex items-center justify-between gap-2 pb-1.5 sm:pb-2 border-b border-zinc-200/80 dark:border-zinc-800/80">
         <div className="min-w-0">
           <h1
             className={`font-extrabold text-content tracking-tight flex items-center gap-2 min-w-0 truncate ${
@@ -107,7 +107,7 @@ const CookingGuardView: React.FC = () => {
       </header>
 
       {/* Scrollable Middle Region (fits in 1 screen at normal size; scrolls cleanly if xlarge font overflows) */}
-      <div className="flex-1 min-h-0 flex flex-col justify-evenly gap-2 sm:gap-2.5 overflow-y-auto overscroll-contain custom-scrollbar">
+      <div className="flex-1 min-h-0 flex flex-col gap-2 sm:gap-2.5 overflow-y-auto overscroll-contain custom-scrollbar">
         {completionMessage && !isRunning && (
           <div
             role="status"
@@ -120,9 +120,9 @@ const CookingGuardView: React.FC = () => {
         )}
 
         {!isRunning ? (
-          <div className="flex-1 min-h-0 flex flex-col justify-evenly sm:justify-center gap-2 sm:gap-2.5">
+          <div className="flex flex-col justify-evenly sm:justify-start gap-2 sm:gap-2.5 my-auto">
             {/* Panoramic Taiwanese Home Cooking Scene with Animated Burner Flames & Steam */}
-            <div className="w-full max-w-[540px] mx-auto shrink-0">
+            <div className="w-full shrink-0">
               <CookingSceneBanner
                 taskId={activeTask.id}
                 active={false}
@@ -131,7 +131,7 @@ const CookingGuardView: React.FC = () => {
             </div>
 
             {/* Step 1: Cooking Task Cards */}
-            <section className="bg-surface/95 border border-zinc-200 dark:border-zinc-800 rounded-2xl sm:rounded-3xl p-2.5 sm:p-3.5 shadow-sm space-y-1.5 sm:space-y-2">
+            <section className="bg-surface/95 border border-zinc-200 dark:border-zinc-800 rounded-2xl sm:rounded-3xl p-2.5 sm:p-3 shadow-sm space-y-1.5 sm:space-y-2">
               <h2
                 className={`font-bold text-content flex items-center gap-2 ${
                   isXLarge ? 'text-lg sm:text-xl' : 'text-sm sm:text-lg'
@@ -152,7 +152,7 @@ const CookingGuardView: React.FC = () => {
                         savePreferredMinutes(task.defaultMinutes);
                       }}
                       aria-pressed={active}
-                      className={`min-h-[54px] sm:min-h-[64px] px-2.5 sm:px-3.5 py-1.5 rounded-xl sm:rounded-2xl border-2 text-left transition-all flex items-center gap-2 sm:gap-3 ${
+                      className={`min-h-[54px] sm:min-h-[60px] px-2.5 sm:px-3.5 py-1.5 rounded-xl sm:rounded-2xl border-2 text-left transition-all flex items-center gap-2 sm:gap-3 ${
                         active
                           ? 'bg-amber-500/20 border-amber-500 text-content shadow-sm'
                           : 'bg-background/70 border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-amber-500/50'
@@ -184,7 +184,7 @@ const CookingGuardView: React.FC = () => {
             </section>
 
             {/* Step 2: Time Stepper + Presets + Preview Voice */}
-            <section className="bg-surface/95 border border-zinc-200 dark:border-zinc-800 rounded-2xl sm:rounded-3xl p-2.5 sm:p-3.5 shadow-sm space-y-1.5 sm:space-y-2">
+            <section className="bg-surface/95 border border-zinc-200 dark:border-zinc-800 rounded-2xl sm:rounded-3xl p-2.5 sm:p-3 shadow-sm space-y-1.5 sm:space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <h2
                   className={`font-bold text-content ${
@@ -301,7 +301,7 @@ const CookingGuardView: React.FC = () => {
                 </span>
               </div>
 
-              <div className="w-full max-w-[540px] mx-auto">
+              <div className="w-full">
                 <CookingSceneBanner
                   taskId={activeTask.id}
                   active
