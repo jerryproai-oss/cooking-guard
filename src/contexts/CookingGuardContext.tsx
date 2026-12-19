@@ -33,7 +33,7 @@ import {
   loadCookingGuardVoice,
   saveCookingGuardVoice,
 } from '../utils/voices';
-import { playThsrDepartureChime } from '../utils/thsrChime';
+import { playReminderChime } from '../utils/reminderChime';
 import RecordingDimOverlay from '../components/RecordingDimOverlay';
 
 const COOKING_DEFAULT_MINS_KEY = 'cooking_guard_default_mins_v1';
@@ -755,7 +755,7 @@ export const CookingGuardProvider: React.FC<{ children: React.ReactNode }> = ({ 
   const resolveGreetingPrefix = (): string => {
     const clean = callerNameRef.current.trim();
     if (!clean) return '';
-    return languageRef.current === 'zh-TW' || languageRef.current === 'ja' ? `${clean}、` : `${clean}, `;
+    return languageRef.current === 'zh-TW' ? `${clean}、` : `${clean}, `;
   };
 
   const savePreferredVoiceDismiss = (enabled: boolean) => {
@@ -1351,9 +1351,9 @@ export const CookingGuardProvider: React.FC<{ children: React.ReactNode }> = ({ 
         const customRec = await getCustomVoice(preferredCustomSlot);
         if (customRec) {
           const buf = await decodeCustomAudioBuffer(previewCtx, customRec.audioBufferData);
-          const chimeDelayMs = playThsrDepartureChime(previewCtx, {
+          const chimeDelayMs = playReminderChime(previewCtx, {
             gentle: true,
-            repeats: 3,
+            repeats: 2,
             volume: volumeRatioRef.current,
           });
           const source = previewCtx.createBufferSource();
@@ -1381,9 +1381,9 @@ export const CookingGuardProvider: React.FC<{ children: React.ReactNode }> = ({ 
 
       if (!res.hasApiKey) {
         const hasVoice = hasSystemVoiceForLang(languageRef.current);
-        const chimeDelayMs = playThsrDepartureChime(previewCtx, {
+        const chimeDelayMs = playReminderChime(previewCtx, {
           gentle: true,
-          repeats: 3,
+          repeats: 2,
           volume: volumeRatioRef.current,
         });
         if (hasVoice) {
@@ -1407,9 +1407,9 @@ export const CookingGuardProvider: React.FC<{ children: React.ReactNode }> = ({ 
       if (!pcm) {
         const hasVoice = hasSystemVoiceForLang(languageRef.current);
         const errHint = res.lastError ? ` (${res.lastError.slice(0, 48)})` : '';
-        const chimeDelayMs = playThsrDepartureChime(previewCtx, {
+        const chimeDelayMs = playReminderChime(previewCtx, {
           gentle: true,
-          repeats: 3,
+          repeats: 2,
           volume: volumeRatioRef.current,
         });
         if (hasVoice) {
@@ -1430,9 +1430,9 @@ export const CookingGuardProvider: React.FC<{ children: React.ReactNode }> = ({ 
       }
 
       const buf = await decodeAudioData(pcm, previewCtx, 24000, 1);
-      const chimeDelayMs = playThsrDepartureChime(previewCtx, {
+      const chimeDelayMs = playReminderChime(previewCtx, {
         gentle: true,
-        repeats: 3,
+        repeats: 2,
         volume: volumeRatioRef.current,
       });
       const source = previewCtx.createBufferSource();
@@ -1567,9 +1567,9 @@ export const CookingGuardProvider: React.FC<{ children: React.ReactNode }> = ({ 
         void ctx.resume();
       }
 
-      const chimeMs = playThsrDepartureChime(ctx, {
+      const chimeMs = playReminderChime(ctx, {
         gentle,
-        repeats: 3,
+        repeats: 2,
         volume: volumeRatioRef.current,
       });
       suppressVoiceUntilRef.current = Math.max(suppressVoiceUntilRef.current, Date.now() + 300);
@@ -2111,6 +2111,8 @@ export const CookingGuardProvider: React.FC<{ children: React.ReactNode }> = ({ 
         autoDimOnDesktop={true}
         manualDimSignal={manualDimSignal}
         variant="cooking"
+        urgent={remainingSeconds <= 60}
+        progressPercent={Math.min(100, Math.max(0, Math.round((remainingSeconds / Math.max(60, targetMinutes * 60)) * 100)))}
         onDimChange={setIsDimmed}
       />
     </CookingGuardContext.Provider>

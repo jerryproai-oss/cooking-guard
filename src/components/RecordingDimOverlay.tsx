@@ -12,6 +12,8 @@ interface RecordingDimOverlayProps {
   autoDimOnDesktop?: boolean;
   manualDimSignal?: number;
   variant?: 'recording' | 'cooking';
+  urgent?: boolean;
+  progressPercent?: number;
   onDimChange?: (dimmed: boolean) => void;
 }
 
@@ -24,6 +26,8 @@ const RecordingDimOverlay: React.FC<RecordingDimOverlayProps> = ({
   autoDimOnDesktop = false,
   manualDimSignal = 0,
   variant = 'cooking',
+  urgent = false,
+  progressPercent,
   onDimChange,
 }) => {
   const { t } = useSettings();
@@ -134,7 +138,7 @@ const RecordingDimOverlay: React.FC<RecordingDimOverlayProps> = ({
       <div className="max-w-md w-full space-y-5 pointer-events-none opacity-35 brightness-90 animate-fade-in">
         {variant === 'cooking' ? (
           <div className="flex flex-col items-center gap-4">
-            <CookingFlameAnimation size="xl" />
+            <CookingFlameAnimation size="xl" active urgent={urgent} progressPercent={progressPercent} />
             <span className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800 text-lg sm:text-xl font-bold text-amber-300 tracking-wide">
               <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse" aria-hidden="true" />
               <span>{statusLabel}</span>

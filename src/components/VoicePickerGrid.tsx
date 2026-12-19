@@ -29,8 +29,8 @@ const VoicePickerGrid: React.FC<VoicePickerGridProps> = ({
   selectedVoice,
   onSelect,
   accent = 'amber',
-  columnsClass = 'grid-cols-2 sm:grid-cols-3',
-  maxHeightClass = 'max-h-60',
+  columnsClass = 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4',
+  maxHeightClass = '',
   initialFilter = 'featured',
 }) => {
   const { settings, t } = useSettings();
@@ -77,7 +77,11 @@ const VoicePickerGrid: React.FC<VoicePickerGridProps> = ({
         ))}
       </div>
 
-      <div className={`grid ${columnsClass} gap-2 ${maxHeightClass} overflow-y-auto pr-1 custom-scrollbar`}>
+      <div
+        className={`grid ${columnsClass} gap-2 ${
+          maxHeightClass ? `${maxHeightClass} overflow-y-auto overscroll-contain pr-1 custom-scrollbar` : ''
+        }`}
+      >
         {filteredVoices.map((v) => {
           const isSelected = selectedVoice === v.name;
           return (

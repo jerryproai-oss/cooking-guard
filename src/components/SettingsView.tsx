@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { COPYRIGHT_LINE } from '../constants/version';
 import { ElderTextSize, useSettings } from '../contexts/SettingsContext';
 import {
   MovementSensitivityMeters,
@@ -299,8 +300,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onBack }) => {
               selectedVoice={selectedVoiceName}
               onSelect={(voiceName) => saveSelectedVoiceName(voiceName)}
               accent="amber"
-              columnsClass="grid-cols-2 sm:grid-cols-3"
-              maxHeightClass="max-h-60"
+              columnsClass="grid-cols-2 sm:grid-cols-3 md:grid-cols-4"
             />
           </div>
 
@@ -586,8 +586,8 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onBack }) => {
           {/* Auto-Dim */}
           <div className="p-3.5 rounded-2xl bg-background/70 border border-zinc-200 dark:border-zinc-800 space-y-2">
             <span className="text-base font-bold text-content block">{t.settings.autoDimTitle}</span>
-            <div className="grid grid-cols-4 gap-2">
-              {([5, 10, 30, 0] as const).map((sec) => (
+            <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
+              {([5, 10, 30, 60, 0] as const).map((sec) => (
                 <button
                   key={sec}
                   type="button"
@@ -671,6 +671,10 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onBack }) => {
         >
           {t.settings.doneBtn}
         </button>
+
+        <p className="text-center text-xs text-zinc-500 dark:text-zinc-400 pt-1">
+          {COPYRIGHT_LINE}
+        </p>
       </div>
     </div>
   );
